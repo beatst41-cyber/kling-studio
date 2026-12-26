@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<meta name="description" content="A private personal AI video studio prototype.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Kling Studio — Personal Video Lab</title>
+<style>
+:root{--bg:#101116;--panel:#191b24;--panel2:#222532;--text:#f5f5f7;--muted:#a7a9b5;--line:#303341;--accent:#a78bfa;--accent2:#7c3aed;--good:#6ee7b7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#30224b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101116ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;letter-spacing:.08em}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:4px 8px;border-radius:20px}
+main{max-width:780px;margin:auto;padding:22px 15px 100px}.hero{padding:14px 2px 22px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.16em}.hero h1{font-size:clamp(28px,7vw,42px);line-height:1.06;margin:8px 0}.hero p{color:var(--muted);margin:8px 0 0}
+.tabs{display:flex;gap:8px;overflow:auto;margin:12px 0 16px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:12px;white-space:nowrap;font-weight:650}.tab.active{background:#332650;border-color:#7958b5;color:white}
+.card{background:linear-gradient(145deg,#1c1e28,#171922);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0002}.card h2{font-size:17px;margin:0 0 12px}.label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:13px 0 6px}
+textarea,input,select{width:100%;background:#10121a;border:1px solid #383b4b;border-radius:12px;color:var(--text);padding:12px;font:inherit;outline:none}textarea:focus,input:focus,select:focus{border-color:var(--accent)}textarea{min-height:120px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+button,.btn{border:0;border-radius:12px;padding:12px 15px;font:700 14px system-ui;cursor:pointer}.primary{background:linear-gradient(100deg,#8b5cf6,#6d28d9);color:white;width:100%;margin-top:12px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.small{padding:8px 11px;font-size:12px}
+.note{font-size:12px;color:var(--muted);background:#211c30;border:1px solid #44335e;border-radius:12px;padding:11px;margin:12px 0}.status{font-size:13px;color:var(--good);margin-top:9px;min-height:20px}
+.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:28px 12px}.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;display:flex;gap:12px;align-items:center}.thumb{width:76px;height:62px;object-fit:cover;border-radius:9px;background:#292b36}.item-info{flex:1;min-width:0}.item-info strong{display:block;overflow-wrap:anywhere}.item-info small{color:var(--muted)}.danger{color:#fca5a5}
+footer{position:fixed;bottom:0;left:0;right:0;background:#101116f2;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--muted);font-size:11px}
+.filepick{display:block;border:1px dashed #55596c;border-radius:12px;padding:15px;text-align:center;color:var(--muted);margin-top:8px}
+#videoPreview{width:100%;max-height:360px;background:#08090d;border-radius:12px;margin-top:10px}
+@media(min-width:650px){main{padding-top:34px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">KLING <span>STUDIO</span></div><div class="tag">PERSONAL VIDEO LAB</div></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR PRIVATE CREATIVE WORKSPACE</div><h1>Turn imagination<br>into motion.</h1><p>Write a scene, refine your prompt, and keep your video creations together.</p></section>
+<nav class="tabs">
+<button class="tab active" data-tab="create">Create</button><button class="tab" data-tab="library">My library</button><button class="tab" data-tab="settings">Setup</button>
+</nav>
+<section id="create">
+<div class="card">
+<h2>✦ Text to video</h2>
+<label class="label" for="prompt">Describe the video you want</label>
+<textarea id="prompt" placeholder="Example: A lone astronaut walks across a vast red desert at sunset, wind moving dust around their boots, cinematic camera tracking shot..."></textarea>
+<div class="row">
+<div><label class="label" for="ratio">Aspect ratio</label><select id="ratio"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option></select></div>
+<div><label class="label" for="duration">Duration target</label><select id="duration"><option>5 seconds</option><option>8 seconds</option><option>10 seconds</option></select></div>
+</div>
+<div class="row">
+<button class="secondary" id="enhance">✧ Enhance prompt</button>
+<button class="secondary" id="savePrompt">Save prompt</button>
+</div>
+<div class="note">Video generation is not connected yet. This prototype does not fake a generation or charge you. We'll connect a real remote GPU engine after the app shell is working.</div>
+<button class="primary" id="generate">Generate video — engine not connected</button>
+<div class="status" id="createStatus" aria-live="polite"></div>
+</div>
+<div class="card">
+<h2>＋ Image-to-video (later module)</h2>
+<p style="color:var(--muted);font-size:13px">You selected text-to-video as the main generation mode. This optional image-to-video module is reserved for a later stage.</p>
+<label class="filepick">Choose a reference image<input id="referenceImage" type="file" accept="image/*" hidden></label>
+<div id="imageStatus" class="status"></div>
+</div>
+</section>
+<section id="library" class="hidden">
+<div class="card"><h2>My video library</h2><p style="color:var(--muted);font-size:13px">Videos you import here are stored in this browser on this phone. Clearing browser data can erase them, so keep separate backups.</p>
+<label class="filepick">＋ Add an existing MP4 video<input id="videoUpload" type="file" accept="video/mp4,video/webm,video/*" hidden></label>
+<div id="videoList"><div class="empty">Your library is empty. Add a video to get started.</div></div></div>
+<div class="card"><h2>Saved prompts</h2><div id="promptList"><div class="empty">No saved prompts yet.</div></div></div>
+</section>
+<section id="settings" class="hidden">
+<div class="card"><h2>Project setup</h2>
+<p><strong>App:</strong> Kling Studio</p><p><strong>Mode:</strong> Text-to-video first</p><p><strong>Target:</strong> Android phone</p><p><strong>Storage:</strong> Local browser storage</p>
+<div class="note">Privacy note: this prototype stores imported videos and saved prompts in your browser on this device. It does not yet have an account system or secure remote generation service. Do not upload sensitive/private footage until we add proper security.</div>
+<h2>Next development steps</h2><ol style="color:var(--muted);padding-left:20px"><li>Install this prototype on your Android home screen.</li><li>Test prompt enhancement and local video library.</li><li>Choose a real GPU inference provider/model.</li><li>Add secure server-side generation and private access.</li></ol>
+</div>
+</section>
+</main>
+<footer>KLING STUDIO · Personal prototype · No generation engine connected</footer>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ ['create','library','settings'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));
+}));
+function enhancePrompt(p){
+ p=p.trim(); if(!p)return '';
+ const additions=' cinematic composition, natural realistic motion, detailed environment, coherent subject appearance, professional lighting, smooth camera movement, high visual fidelity';
+ return p.replace(/[. ]+$/,'')+','+additions+'.';
+}
+$('enhance').onclick=()=>{const p=$('prompt').value; if(!p.trim()){$('createStatus').textContent='Write a short scene description first.';return;} $('prompt').value=enhancePrompt(p);$('createStatus').textContent='Prompt enhanced. Review it and adjust anything you want.';};
+$('savePrompt').onclick=()=>{const p=$('prompt').value.trim();if(!p){$('createStatus').textContent='Enter a prompt before saving.';return;}let a=JSON.parse(localStorage.getItem('ks_prompts')||'[]');a.unshift({id:Date.now(),text:p});localStorage.setItem('ks_prompts',JSON.stringify(a.slice(0,50)));renderPrompts();$('createStatus').textContent='Prompt saved on this device.';};
+$('generate').onclick=()=>{$('createStatus').textContent='No video engine is connected yet. Next we will connect a real GPU service; no fake video will be produced.';};
+$('referenceImage').onchange=e=>{const f=e.target.files[0];$('imageStatus').textContent=f?'Image selected: '+f.name+'. Image-to-video generation will be enabled in a later stage.':'No image selected.';};
+function renderPrompts(){let a=JSON.parse(localStorage.getItem('ks_prompts')||'[]');$('promptList').innerHTML=a.length?'':'<div class="empty">No saved prompts yet.</div>';a.forEach(x=>{let d=document.createElement('div');d.className='item';let info=document.createElement('div');info.className='item-info';let s=document.createElement('strong');s.textContent=x.text.slice(0,90);let sm=document.createElement('small');sm.textContent='Saved prompt';info.append(s,sm);let use=document.createElement('button');use.className='secondary small';use.textContent='Use';use.onclick=()=>{$('prompt').value=x.text;document.querySelector('[data-tab="create"]').click();};let del=document.createElement('button');del.className='secondary small danger';del.textContent='Delete';del.onclick=()=>{localStorage.setItem('ks_prompts',JSON.stringify(a.filter(y=>y.id!==x.id)));renderPrompts();};d.append(info,use,del);$('promptList').append(d);});}
+const DB='klingStudioDB', STORE='videos';
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+async function renderVideos(){try{let db=await openDB(),tx=db.transaction(STORE,'readonly'),req=tx.objectStore(STORE).getAll();req.onsuccess=()=>{let arr=req.result;$('videoList').innerHTML=arr.length?'':'<div class="empty">Your library is empty. Add a video to get started.</div>';arr.forEach(v=>{let d=document.createElement('div');d.className='item';let info=document.createElement('div');info.className='item-info';let s=document.createElement('strong');s.textContent=v.name;let sm=document.createElement('small');sm.textContent=(v.type||'video')+' · '+new Date(v.date).toLocaleDateString();info.append(s,sm);let play=document.createElement('button');play.className='secondary small';play.textContent='Play';play.onclick=()=>{let url=URL.createObjectURL(v.blob);let win=window.open('','_blank');if(win){win.document.write('<video controls autoplay style="width:100%;background:#000" src="'+url+'"></video>');}};let del=document.createElement('button');del.className='secondary small danger';del.textContent='Delete';del.onclick=async()=>{let db=await openDB(),t=db.transaction(STORE,'readwrite');t.objectStore(STORE).delete(v.id);t.oncomplete=renderVideos;};d.append(info,play,del);$('videoList').append(d);});};}catch(e){$('videoList').textContent='Local video storage is unavailable in this browser.';}}
+$('videoUpload').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let db=await openDB(),tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).add({name:f.name,type:f.type,date:Date.now(),blob:f});tx.oncomplete=()=>renderVideos();}catch(err){alert('Could not save this video. Your browser storage may be full.');}};
+renderPrompts();renderVideos();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

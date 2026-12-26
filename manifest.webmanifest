@@ -1,0 +1,10 @@
+{
+  "name": "Kling Studio — Personal Video Lab",
+  "short_name": "Kling Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "description": "A private personal AI video studio prototype.",
+  "icons": []
+}
